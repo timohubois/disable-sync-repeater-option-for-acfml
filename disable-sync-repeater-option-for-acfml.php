@@ -4,7 +4,7 @@
  * Plugin Name:       Disable Sync Repeater Option for ACFML
  * Plugin URI:        https://github.com/timohubois/disable-sync-repeater-option-for-acfml/
  * Description:       Disables the sync repeater option of ACFML.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 6.0
  * Requires PHP:      8.0
  * Author:            Timo Hubois
@@ -45,6 +45,7 @@ function dsroAcfmlDisableSyncOption(mixed $value = null): array
     return [];
 }
 
+// update_option() sees the same empty value before and after the update filter, so it skips the write.
 add_filter('pre_option_' . DSRO_ACFML_OPTION_NAME, 'dsroAcfmlDisableSyncOption', 0);
 add_filter('pre_update_option_' . DSRO_ACFML_OPTION_NAME, 'dsroAcfmlDisableSyncOption', 0);
 
@@ -82,16 +83,6 @@ function dsroAcfmlEnforceRestResponse(
 }
 
 add_filter('rest_request_after_callbacks', 'dsroAcfmlEnforceRestResponse', PHP_INT_MAX, 3);
-
-/**
- * Delete choices saved before the plugin was activated.
- */
-function dsroAcfmlActivate(): void
-{
-    delete_option(DSRO_ACFML_OPTION_NAME);
-}
-
-register_activation_hook(__FILE__, 'dsroAcfmlActivate');
 
 /**
  * Discard legacy form controls before ACFML evaluates them.

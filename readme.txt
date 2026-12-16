@@ -3,7 +3,7 @@ Contributors: timohubois
 Tags: acfml, wpml, acf
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 Requires PHP: 8.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -53,7 +53,7 @@ Before editing existing translations, back up the content. Save and reopen one t
 
 = Can I re-enable the repeater sync option? =
 
-Deactivate this plugin to let ACFML control repeater synchronization again, then review the setting in ACFML. Activation clears the current site's saved sync preferences; deactivation does not restore them. Updating while active ignores any stored preferences without clearing them, so those preferences can take effect again after deactivation.
+Yes. This plugin leaves existing sync preferences in place and ignores them while active. Deactivate it to let ACFML use its saved preferences again. Preferences deleted by an older version are not restored.
 
 = Why is the checkbox still visible or synchronization still happening? =
 
@@ -67,6 +67,9 @@ If the checkbox is hidden but fields still synchronize, check ACFML's field-grou
 Report issues or contribute on [GitHub](https://github.com/timohubois/disable-sync-repeater-option-for-acfml/).
 
 == Changelog ==
+
+= 1.1.1 =
+* Preserve saved ACFML repeater sync preferences on activation so they can take effect again after deactivation.
 
 = 1.1.0 =
 * Keep ACFML's optional repeater sync setting off when saving, not just hidden in the editor.
