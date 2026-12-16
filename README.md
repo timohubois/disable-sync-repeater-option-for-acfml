@@ -24,13 +24,13 @@ There is no additional settings screen. Composer is not required to run the plug
 
 - `ACFML_REPEATER_SYNC_DEFAULT` is set to `false` only if it has not already been defined. If it is defined as `true`, ACFML can still default to sync.
 - The plugin hides the related editor controls and keeps the optional sync choice off during supported saves, including classic forms and block-editor REST requests.
-- Activation clears the current site's saved sync preferences. Updating while active leaves stored preferences in place but ignores them until the plugin is deactivated.
+- Saved sync preferences are left in place but ignored while the plugin is active.
 - ACFML field-group modes, field translation preferences, WPML translation editors and other integrations still control their own synchronization behavior.
 - Existing posts and ACF field values are not edited directly. Earlier synchronization is not undone, and previously changed layouts are not restored.
 
 Verify compatibility with your installed versions on staging.
 
-To re-enable ACFML's control, deactivate the plugin and review the desired setting in ACFML. Deactivation does not restore preferences cleared on activation.
+Deactivate the plugin to let ACFML use its saved preferences again. Preferences deleted by an older version are not restored.
 
 ## Development
 
